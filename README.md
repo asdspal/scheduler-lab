@@ -51,7 +51,7 @@ The simulator compares:
 - **Priority first**, which schedules available jobs by priority.
 - **Budget fair-share**, which accounts for each project's recent GPU-time against its configured share and can preempt resumable jobs.
 
-The controls set Aster's GPU-time budget share (10–90%, default 50%) and a minimum protected runtime before a job can be preempted (1–10 minutes, default 2). The CLI accepts them as `--project-a-share` and `--minimum-runtime`; the web app exposes the same controls.
+The controls set Aster's GPU-time budget share (10–90%, default 50%) and a minimum protected runtime before a job can be preempted (1–10 minutes, default 2). The CLI accepts them as `--project-a-share` and `--minimum-runtime`; the web app exposes the same controls and can download the latest comparison as JSON. Export is disabled when the inputs have changed but have not been rerun.
 
 With the default controls, Boreal's training job first gets GPUs at minute 16 under priority-first and minute 2 under budget fair-share. Fair-share also produces more preemptions and a higher mean queue wait in this scenario. The result is a trade-off for this workload, not evidence that either policy is universally better.
 
