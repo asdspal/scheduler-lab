@@ -59,6 +59,20 @@ export default function SchedulerLab() {
     }
   }
 
+  const downloadComparison = () => {
+    if (!comparison || loading || settingsChanged) return
+
+    const file = new Blob([JSON.stringify(comparison, null, 2)], { type: 'application/json' })
+    const url = URL.createObjectURL(file)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = 'scheduler-lab-comparison.json'
+    document.body.appendChild(link)
+    link.click()
+    link.remove()
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+  }
+
   const maxMinutes = useMemo(() => {
     if (!comparison) return 1
     return Math.max(
@@ -125,9 +139,20 @@ export default function SchedulerLab() {
           <strong>{comparison?.scenario.capacity_gpus ?? 4} GPUs</strong>
           <span className="scheduler-control-hint">Fixed for this scenario.</span>
         </div>
-        <button className="scheduler-run-button" type="submit" disabled={loading}>
-          {loading ? 'Running…' : error && !comparison ? 'Retry comparison' : 'Run comparison'}
-        </button>
+        <div className="scheduler-actions">
+          <button className="scheduler-run-button" type="submit" disabled={loading}>
+            {loading ? 'Running…' : error && !comparison ? 'Retry comparison' : 'Run comparison'}
+          </button>
+          <button
+            className="scheduler-export-button"
+            type="button"
+            disabled={!comparison || loading || settingsChanged}
+            onClick={downloadComparison}
+            title={settingsChanged ? 'Run the comparison to export the latest settings.' : 'Download the latest comparison as JSON.'}
+          >
+            Download JSON
+          </button>
+        </div>
       </form>
 
       {settingsChanged && !loading && (

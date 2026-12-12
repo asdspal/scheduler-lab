@@ -122,8 +122,35 @@
   transition: filter 120ms ease, transform 120ms ease;
 }
 
+.scheduler-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-self: start;
+}
+
+.scheduler-export-button {
+  min-height: 39px;
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  padding: 9px 12px;
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 120ms ease;
+}
+
 .scheduler-run-button:hover:not(:disabled) {
   filter: brightness(0.94);
+}
+
+.scheduler-export-button:hover:not(:disabled) {
+  background: var(--surface-hover);
 }
 
 .scheduler-run-button:active:not(:disabled) {
@@ -131,6 +158,7 @@
 }
 
 .scheduler-run-button:focus-visible,
+.scheduler-export-button:focus-visible,
 .scheduler-error button:focus-visible {
   outline: 3px solid var(--fg);
   outline-offset: 3px;
@@ -139,6 +167,11 @@
 .scheduler-run-button:disabled {
   cursor: wait;
   opacity: 0.68;
+}
+
+.scheduler-export-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
 }
 
 .scheduler-pending,
@@ -511,6 +544,16 @@
     min-height: 44px;
     padding: 8px 10px;
     font-size: 0.67rem;
+  }
+
+  .scheduler-actions {
+    gap: 5px;
+  }
+
+  .scheduler-export-button {
+    min-height: 44px;
+    padding: 8px 10px;
+    font-size: 0.62rem;
   }
 
   .scheduler-finding {
